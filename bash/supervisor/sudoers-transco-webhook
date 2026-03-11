@@ -1,0 +1,26 @@
+# Sudoers configuration for Transco deployment
+# This allows transco_admin to restart supervisor services without password
+#
+# Installation:
+#   sudo cp sudoers-transco-webhook /etc/sudoers.d/transco-webhook
+#   sudo chmod 0440 /etc/sudoers.d/transco-webhook
+#   sudo visudo -c  # Verify syntax
+#
+# Security:
+# - Only allows supervisorctl commands for transco services
+# - No password required for service management
+# - Cannot run other sudo commands
+
+# Allow transco_admin to manage their own supervisor services
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl restart dev_transco_apps_api
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl restart prod_transco_apps_api
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl start dev_transco_apps_api
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl start prod_transco_apps_api
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl stop dev_transco_apps_api
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl stop prod_transco_apps_api
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl status dev_transco_apps_api
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl status prod_transco_apps_api
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl status
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl reread
+transco_admin ALL=(ALL) NOPASSWD: /usr/bin/supervisorctl update
+

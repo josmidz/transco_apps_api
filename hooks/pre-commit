@@ -1,0 +1,25 @@
+#!/bin/bash
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+echo "🔍 Pre-commit check for branch: $BRANCH"
+
+# BLOCK committing on protected branches
+if [[ "$BRANCH" == "main" || "$BRANCH" == "dev" || "$BRANCH" == "local" ]]; then
+  echo "🚫 ERROR: Direct commits are NOT allowed on: main, dev, local"
+  echo "Please create a branch like:"
+  echo "  feature/<name>"
+  echo "  bugfix/<name>"
+  echo "  hotfix/<name>"
+  echo "  chore/<name>"
+  echo "  task/<name>"
+  echo "  refactor/<name>"
+  echo "  docs/<name>"
+  echo ""
+  echo "For local: experiment/<name>"
+  exit 1
+fi
+
+# No restrictions for all other branches
+echo "✅ pre-commit OK"
+exit 0

@@ -1,0 +1,1 @@
+echo Pre-commit not allowed on protected branches & exit /b 1

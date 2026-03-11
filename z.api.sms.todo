@@ -1,0 +1,46 @@
+
+
+# Send SMS (Immediate)
+curl -X POST "https://api.example.com/api/v1/lisoloo/sms-api/send" \
+  -H "app-key: YOUR_ENCRYPTED_APP_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"to": ["+1234567890"], "message": "Hello from API"}'
+
+# Send SMS (Scheduled)
+curl -X POST "https://api.example.com/api/v1/lisoloo/sms-api/send" \
+  -H "app-key: YOUR_ENCRYPTED_APP_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": ["+1234567890", "+0987654321"],
+    "message": "Scheduled message",
+    "sending_type": "scheduled",
+    "scheduled_dates": [
+      {"date": "2026-01-20", "time": "10:00"},
+      {"date": "2026-01-21", "time": "14:30"}
+    ]
+  }'
+
+# Send SMS (Recurring)
+curl -X POST "https://api.example.com/api/v1/lisoloo/sms-api/send" \
+  -H "app-key: YOUR_ENCRYPTED_APP_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": ["+1234567890"],
+    "message": "Daily reminder",
+    "sending_type": "recurring",
+    "recurring_schedule": {
+      "start_date": "2026-01-20",
+      "end_date": "2026-02-20",
+      "frequency": "daily",
+      "interval": 1,
+      "times": ["09:00", "18:00"]
+    }
+  }'
+
+# Check status
+curl "https://api.example.com/api/v1/lisoloo/sms-api/status/{message_id}" \
+  -H "app-key: YOUR_ENCRYPTED_APP_KEY"
+
+# Check balance
+curl "https://api.example.com/api/v1/lisoloo/sms-api/balance" \
+  -H "app-key: YOUR_ENCRYPTED_APP_KEY"

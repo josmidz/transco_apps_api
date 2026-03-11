@@ -1,0 +1,29 @@
+#!/bin/bash
+
+BRANCH="$3"
+
+if [[ "$1" == "-b" ]]; then
+  NEW_BRANCH="$BRANCH"
+
+  echo "🔍 Validating creation of branch: $NEW_BRANCH"
+
+  # Allowed branch patterns
+  if [[ "$NEW_BRANCH" =~ ^(feature|bugfix|hotfix|chore|task|refactor|docs)/ ]]; then exit 0; fi
+  if [[ "$NEW_BRANCH" =~ ^experiment/ ]]; then exit 0; fi
+  if [[ "$NEW_BRANCH" =~ ^release/[0-9]+\.[0-9]+\.[0-9]+$ ]]; then exit 0; fi
+
+  echo "🚫 ERROR: Invalid branch name: $NEW_BRANCH"
+  echo "Allowed formats:"
+  echo "  feature/<name>"
+  echo "  bugfix/<name>"
+  echo "  hotfix/<name>"
+  echo "  chore/<name>"
+  echo "  task/<name>"
+  echo "  refactor/<name>"
+  echo "  docs/<name>"
+  echo "  experiment/<name>"
+  echo "  release/x.y.z"
+  exit 1
+fi
+
+exit 0

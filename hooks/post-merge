@@ -1,0 +1,5 @@
+#!/bin/bash
+LOG=".git_hooks_logs/post-merge.log"
+mkdir -p .git_hooks_logs
+echo "$(date) - post-merge reinstall" >> $LOG
+bash scripts/install-git-hooks.sh

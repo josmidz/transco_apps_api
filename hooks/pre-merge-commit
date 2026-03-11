@@ -1,0 +1,45 @@
+#!/bin/bash
+
+TARGET=$(git rev-parse --abbrev-ref HEAD)
+SOURCE=$(git symbolic-ref --short MERGE_HEAD 2>/dev/null)
+
+echo "🔍 Pre-merge check: merging '$SOURCE' → '$TARGET'"
+
+if [[ -z "$SOURCE" ]]; then
+  echo "⚠️ No merge head detected. Probably fast-forward or squash. Skipping."
+  exit 0
+fi
+
+# BLOCK merging FROM protected branches
+if [[ "$SOURCE" == "main" || "$SOURCE" == "dev" || "$SOURCE" == "local" ]]; then
+  echo "🚫 ERROR: Cannot merge from protected branches (main, dev, local)."
+  exit 1
+fi
+
+# RULE: main only accepts release/x.y.z
+if [[ "$TARGET" == "main" ]]; then
+  if [[ ! "$SOURCE" =~ ^release/[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "🚫 ERROR: 'main' only accepts merges from release/x.y.z branches."
+    exit 1
+  fi
+fi
+
+# RULE: dev accepts only development branches
+if [[ "$TARGET" == "dev" ]]; then
+  if [[ ! "$SOURCE" =~ ^(feature|bugfix|hotfix|chore|task|refactor|docs)/ ]]; then
+    echo "🚫 ERROR: 'dev' only accepts merges from:"
+    echo "    feature/* bugfix/* hotfix/* chore/* task/* refactor/* docs/*"
+    exit 1
+  fi
+fi
+
+# RULE: local accepts only experiment/*
+if [[ "$TARGET" == "local" ]]; then
+  if [[ ! "$SOURCE" =~ ^experiment/ ]]; then
+    echo "🚫 ERROR: 'local' only accepts merges from experiment/* branches."
+    exit 1
+  fi
+fi
+
+echo "✅ Merge allowed: '$SOURCE' → '$TARGET'"
+exit 0

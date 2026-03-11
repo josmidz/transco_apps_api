@@ -1,0 +1,1 @@
+echo Pre-push validation not implemented in CMD & exit /b 0

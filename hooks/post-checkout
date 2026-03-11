@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# Auto-install hooks only if missing
+if [ ! -f .git/hooks/pre-commit ]; then
+  echo "🚀 Installing Git hooks for this project..."
+  bash scripts/install-git-hooks.sh
+fi

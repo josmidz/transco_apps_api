@@ -1,0 +1,54 @@
+#!/bin/bash
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+echo "🔍 Pre-push validation for: $BRANCH"
+
+# ===========================================================
+# BLOCK invalid branches (global rule)
+# ===========================================================
+if [[ "$BRANCH" == "main" || "$BRANCH" == "dev" || "$BRANCH" == "local" ]]; then
+  echo "🚫 ERROR: Cannot push directly to main, dev, or local."
+  exit 1
+fi
+
+# ===========================================================
+# ALLOWED branch types for dev
+# ===========================================================
+if [[ "$BRANCH" =~ ^(feature|bugfix|hotfix|chore|task|refactor|docs)/ ]]; then
+  echo "✅ Allowed development branch"
+  exit 0
+fi
+
+# ===========================================================
+# ALLOWED for local
+# ===========================================================
+if [[ "$BRANCH" =~ ^experiment/ ]]; then
+  echo "✅ Allowed local experiment branch"
+  exit 0
+fi
+
+# ===========================================================
+# ALLOWED for main: release branches only
+# ===========================================================
+if [[ "$BRANCH" =~ ^release/[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  echo "✅ Allowed release branch"
+  exit 0
+fi
+
+# ===========================================================
+# If none matched → reject push
+# ===========================================================
+echo "🚫 ERROR: Your branch name '$BRANCH' is NOT allowed by branch rules."
+echo ""
+echo "Allowed branch formats:"
+echo "  release/x.y.z"
+echo "  feature/<name>"
+echo "  bugfix/<name>"
+echo "  hotfix/<name>"
+echo "  chore/<name>"
+echo "  task/<name>"
+echo "  refactor/<name>"
+echo "  docs/<name>"
+echo "  experiment/<name>"
+exit 1

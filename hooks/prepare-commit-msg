@@ -1,0 +1,13 @@
+#!/bin/bash
+LOG=".git_hooks_logs/prepare-commit-msg.log"
+mkdir -p .git_hooks_logs
+
+MSG_FILE=$1
+MSG=$(cat "$MSG_FILE")
+echo "$(date) - commit message: $MSG" >> $LOG
+
+if [[ "$MSG" =~ ^(FEAT|FIX|HOTFIX|CHORE|DOC|RELEASE): ]]; then exit 0; fi
+
+echo "CHORE: $MSG" > "$MSG_FILE"
+echo "Prefixed CHORE" >> $LOG
+exit 0
