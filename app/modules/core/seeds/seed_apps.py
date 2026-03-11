@@ -1236,6 +1236,28 @@ async def create_profiles():
                         "is_locked": False,
                         "is_deleted": False,
                     },
+                    {
+                        "flag": ESysProfilSuperUserRoleFlag.PLANNER_TRANSCO_ROLE.value,
+                        "is_default": False,
+                        "system_reserved_actions": True,
+                        "name": "Planificateur",
+                        # meta data
+                        "is_activated": True,
+                        "is_hidden": False,
+                        "is_locked": False,
+                        "is_deleted": False,
+                    },
+                    {
+                        "flag": ESysProfilSuperUserRoleFlag.RECEIVER_TRANSCO_ROLE.value,
+                        "is_default": False,
+                        "system_reserved_actions": True,
+                        "name": "Réceveur",
+                        # meta data
+                        "is_activated": True,
+                        "is_hidden": False,
+                        "is_locked": False,
+                        "is_deleted": False,
+                    },
 
                 ],
                 "svg_icon": """<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 786 782">

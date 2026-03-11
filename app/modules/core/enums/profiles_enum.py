@@ -35,6 +35,8 @@ class ESysProfilSuperUserRoleFlag(str, Enum):
     REGULATOR_TRANSCO_ROLE = "regulator_transco_role"
     SUPERVISOR_TRANSCO_ROLE = "supervisor_transco_role"
     DRIVER_TRANSCO_ROLE = "driver_transco_role"
+    RECEIVER_TRANSCO_ROLE = "receiver_transco_role"
+    PLANNER_TRANSCO_ROLE = "planner_transco_role"
 
 
     TRANSCO_FINANCER_ROLE = "transco_financer_role"
